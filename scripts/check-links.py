@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Integridade de links da vitrine (baseline A174).
 
 Valida, sem dependência externa e sem custo, os links e imagens de
@@ -55,11 +54,11 @@ IGNORAR_DIRETORIOS = {
 }
 EXTENSOES = {".md", ".markdown", ".html", ".htm"}
 RE_MD_LINK = re.compile(r"!?\[[^\]]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+\"[^\"]*\")?\s*\)")
-RE_MD_REF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]+>|\S+)", re.M)
-RE_HTML = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
-RE_TITULO = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
-RE_ID = re.compile(r"""(?:id|name)\s*=\s*["']([^"']+)["']""", re.I)
-RE_CODIGO = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.S)
+RE_MD_REF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]+>|\S+)", re.MULTILINE)
+RE_HTML = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+RE_TITULO = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
+RE_ID = re.compile(r"""(?:id|name)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+RE_CODIGO = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.DOTALL)
 RE_URL_SOLTA = re.compile(r"https?://[^\s)\]<>\"'`]+")
 
 
@@ -96,9 +95,9 @@ def ancoras_de(caminho: Path, cache: dict) -> set:
 
 
 RE_CSP = re.compile(
-    r"<meta[^>]+Content-Security-Policy[^>]*>", re.I | re.S
+    r"<meta[^>]+Content-Security-Policy[^>]*>", re.IGNORECASE | re.DOTALL
 )
-RE_TEXTAREA = re.compile(r"<textarea\b[^>]*>.*?</textarea>", re.I | re.S)
+RE_TEXTAREA = re.compile(r"<textarea\b[^>]*>.*?</textarea>", re.IGNORECASE | re.DOTALL)
 
 
 def extrair_links(texto: str) -> list:
@@ -170,7 +169,7 @@ def conferir_externo(url: str, timeout: float, tentativas: int):
     )
     for numero in range(1, tentativas + 1):
         for metodo in ("HEAD", "GET"):
-            pedido = urllib.request.Request(  # noqa: S310 esquema http/https validado na extração
+            pedido = urllib.request.Request(
                 url,
                 method=metodo,
                 headers={
@@ -204,7 +203,7 @@ def conferir_externo(url: str, timeout: float, tentativas: int):
                 if erro.code in (401, 403, 405, 429) and metodo == "HEAD":
                     continue
                 break
-            except Exception as erro:  # rede, TLS, codificação: aviso honesto
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError) as erro:  # rede, TLS, codificação: aviso honesto
                 ultimo = f"{type(erro).__name__}: {erro} na tentativa {numero}"
                 break
         if numero < tentativas:
