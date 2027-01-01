@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: lint-python
+        name: ruff no nucleo e nos testes
+        entry: ruff check src tests scripts
+        language: system
+        pass_filenames: false
+      - id: testes-nucleo
+        name: testes do nucleo do teto noturno
+        entry: python3 -m unittest discover -s tests
+        language: system
+        pass_filenames: false

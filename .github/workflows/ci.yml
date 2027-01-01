@@ -39,6 +39,8 @@ jobs:
         run: python scripts/perf_budget.py
       - name: Frescor e contrato
         run: python scripts/quality.py
+      - name: Injecao de falha de rede (A132)
+        run: python3 scripts/falha-rede-check.py
   visual:
     name: visual
     runs-on: ubuntu-latest
@@ -135,3 +137,29 @@ jobs:
           python-version: "3.12"
       - name: Drill de rollback com RTO medido
         run: python scripts/drill_rollback.py
+  gate-visual:
+    name: Gate visual (axe + regressao visual + matriz)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.24.0"
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Gate visual completo
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node scripts/gate-visual.mjs
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gate-visual-falha
+          path: |
+            tests/visual/atual-*.png
+            tests/visual/diff-*.png
+            tests/visual/matriz/*.png
+          if-no-files-found: ignore
+          retention-days: 30

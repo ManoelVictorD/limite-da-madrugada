@@ -17,10 +17,10 @@ label{display:block;font-weight:700;margin:.9rem 0 .3rem}
 input,select,textarea{width:100%;padding:.65rem;border:1px solid var(--linha);
 border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
 input[type=checkbox]{width:auto;transform:scale(1.3);margin-right:.5rem}
-button.acao{margin-top:1.1rem;background:var(--accent);color:#fff;border:0;
+button.acao{margin-top:1.1rem;background:var(--accent);color:#111827;border:0;
 border-radius:12px;padding:.8rem 1.4rem;font:inherit;font-weight:800;cursor:pointer}
 .resultado{border-left:6px solid var(--accent2);padding-left:1rem}
-.erro{color:#b91c1c;font-weight:700}footer{padding:2rem clamp(1rem,5vw,4rem);
+.erro{color:#fca5a5;font-weight:700}footer{padding:2rem clamp(1rem,5vw,4rem);
 max-width:1180px;margin:auto;border-top:1px solid var(--linha)}
 .abas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .abas button{border:1px solid var(--linha);background:var(--surface);color:var(--ink);
@@ -50,3 +50,12 @@ th{cursor:pointer}tbody tr{cursor:pointer}tbody tr:hover{background:var(--linha)
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .cartao{border-radius:32px 32px 8px 8px;box-shadow:0 18px 40px rgb(0 0 0/.35)} h1{font-style:italic}
 body{font-size:22px} .cartao{padding:2.44rem} .grade{gap:2.87rem;padding-top:2.39rem} h1{font-size:clamp(2.68rem,6vw,4.47rem)} .topo{padding-top:3.51rem}
+
+@media (forced-colors: active) {
+  /* Cores forcadas do sistema: estado e foco nunca so por cor propria. */
+  .cartao,.selo-tipo,.resultado,.erro { border: 1px solid CanvasText; forced-color-adjust: none; background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input, select, textarea { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-current] { outline: 2px solid Highlight; }
+}

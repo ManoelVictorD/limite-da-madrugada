@@ -1,0 +1,10 @@
+# Regras ZAP baseline: o GitHub Pages nao permite definir headers de
+# resposta, entao os alertas de header ausente sao ignorados com
+# compensacao registrada. A CSP vai por meta no HTML quando houver,
+# a pagina nao guarda dado sensivel e nao faz rede externa. Alerta
+# HIGH novo continua reprovando no gate do workflow.
+10015	IGNORE	Cache-control: Pages nao permite header
+10020	IGNORE	Anti-clickjacking header: Pages nao permite
+10021	IGNORE	X-Content-Type-Options: Pages nao permite header
+10035	IGNORE	HSTS: Pages nao permite header
+10038	IGNORE	CSP header: Pages nao permite header de resposta

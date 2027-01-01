@@ -34,11 +34,14 @@ function mostrar(r) {
   caixa.append(h, selo, ul);
 }
 document.getElementById("btn-calcular").addEventListener("click", () => {
-  mostrar(calcular({
+  const caixa = document.getElementById("resultado");
+  const aviso = document.createElement("p"); aviso.className = "carregando";
+  aviso.textContent = "Carregando a conferência do teto..."; caixa.replaceChildren(aviso);
+  requestAnimationFrame(() => mostrar(calcular({
     recebido: document.getElementById("f-recebido").type === "checkbox" ? document.getElementById("f-recebido").checked : document.getElementById("f-recebido").value,
     usado: document.getElementById("f-usado").type === "checkbox" ? document.getElementById("f-usado").checked : document.getElementById("f-usado").value,
     mensagem: document.getElementById("f-mensagem").type === "checkbox" ? document.getElementById("f-mensagem").checked : document.getElementById("f-mensagem").value
-  }));
+  })));
 });
 mostrar(calcular({
     recebido: document.getElementById("f-recebido").type === "checkbox" ? document.getElementById("f-recebido").checked : document.getElementById("f-recebido").value,
